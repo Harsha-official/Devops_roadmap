@@ -1,0 +1,58 @@
+import type { MilestoneInput } from '../types'
+
+export const linux: MilestoneInput = {
+  id: 'linux',
+  title: 'Linux and Operating Systems',
+  tagline: 'The foundation every server, container and pipeline runs on.',
+  icon: 'Terminal',
+  description:
+    'Build real operating-system fluency. You will install Linux, work confidently in the shell, manage users and permissions, control processes and services, and troubleshoot a server without a GUI.',
+  why: 'Almost every production server, container base image and CI runner is Linux. The shell, permissions, processes and services are the daily vocabulary of DevOps work.',
+  prerequisites: [],
+  topics: [
+    ['Introduction to operating systems', 'B', 'How an OS schedules processes, manages memory and abstracts hardware for programs.'],
+    ['Linux distributions', 'B', 'How distributions combine the kernel, userland, package manager and release model.'],
+    ['Linux installation', 'B', 'Install a server or desktop system and choose partitioning and user settings deliberately.'],
+    ['Virtual machines', 'B', 'Run disposable Linux guests with VirtualBox, VMware or a cloud VM for safe practice.'],
+    ['Linux file system hierarchy', 'B', 'Where binaries, configuration, logs, temporary data and user files belong under /.'],
+    ['Basic terminal commands', 'B', 'Navigate the shell and combine commands with pipes, redirection and globbing.'],
+    ['File and directory management', 'B', 'Create, copy, move, link, search and remove files without losing data.'],
+    ['File permissions', 'I', 'Reason about read, write and execute bits for owner, group and everyone else.'],
+    ['Users and groups', 'I', 'Model access with accounts, groups, sudo and the principle of least privilege.'],
+    ['Process management', 'I', 'Inspect process trees, send signals and control foreground and background jobs.'],
+    ['Package management', 'I', 'Install, upgrade, pin and remove software with apt, dnf or the distro equivalent.'],
+    ['Disk management', 'I', 'Partition, format, mount and monitor storage while reasoning about capacity.'],
+    ['System monitoring', 'I', 'Use top, vmstat, iostat, df and logs to understand real system behaviour.'],
+    ['Environment variables', 'I', 'Configure processes through exported variables, profiles and scoped environments.'],
+    ['SSH', 'I', 'Connect to remote hosts with key-based authentication, config files and tunnels.'],
+    ['Systemd and services', 'I', 'Manage units, startups, restarts and logs for long-running services.'],
+    ['Cron jobs', 'I', 'Schedule recurring maintenance tasks and understand cron syntax and logging.'],
+    ['Linux troubleshooting', 'A', 'Diagnose boot failures, disk pressure, runaway processes and permission errors methodically.'],
+    ['Basic system administration', 'A', 'Operate a small server: updates, users, hardening, backup and routine care.'],
+  ],
+  exercises: [
+    'Create and manage Linux users, then switch between them to observe permissions.',
+    'Configure file permissions with chmod and chown, including setgid and sticky bits.',
+    'Schedule automated tasks with cron and verify the output in system logs.',
+    'Monitor system processes with top, ps and vmstat while generating load.',
+    'Write a small systemd unit and enable it to start at boot.',
+  ],
+  labs: [
+    { label: 'Linux Journey', url: 'https://linuxjourney.com/' },
+    { label: 'KillerCoda Linux scenarios', url: 'https://killercoda.com/linux' },
+    { label: 'OverTheWire: Bandit', url: 'https://overthewire.org/wargames/bandit/' },
+  ],
+  miniProjects: [
+    'Harden a fresh Linux VM and document every change you make.',
+    'Write a shell script that reports disk, memory and service status to a log file.',
+    'Recreate a broken server from a set of symptoms using only logs and system tools.',
+  ],
+  resources: [
+    { label: 'Linux Kernel Documentation', url: 'https://www.kernel.org/doc/html/latest/', kind: 'official', note: 'Kernel reference' },
+    { label: 'Ubuntu Server Documentation', url: 'https://ubuntu.com/server/docs', kind: 'official', note: 'Practical server guides' },
+    { label: 'GNU Coreutils Manual', url: 'https://www.gnu.org/software/coreutils/manual/', kind: 'official' },
+    { label: 'Linux Zero to Hero (Abhishek Veeramalla)', url: 'https://www.youtube.com/playlist?list=PLdpzxOOAlwvIBIRWcReRV-m2kgIW6V6gr', kind: 'community', note: 'Supplementary video course (optional)' },
+    { label: 'Linux Journey', url: 'https://linuxjourney.com/', kind: 'community', note: 'Free interactive lessons' },
+  ],
+  videoQuery: 'Linux command line full course for beginners freeCodeCamp',
+}
