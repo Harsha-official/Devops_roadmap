@@ -9,7 +9,13 @@ export const supabase =
   typeof supabaseAnonKey === 'string' &&
   supabaseAnonKey.length > 0 &&
   !supabaseAnonKey.includes('PASTE_YOUR_')
-    ? createClient(supabaseUrl, supabaseAnonKey)
+    ? createClient(supabaseUrl, supabaseAnonKey, {
+        auth: {
+          flowType: 'pkce',
+          detectSessionInUrl: true,
+          persistSession: true,
+        },
+      })
     : null
 
 export const isSupabaseConfigured = supabase !== null

@@ -1,7 +1,8 @@
-import { useState } from 'react'
-import { Loader2, LogIn, LogOut } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { LogIn, LogOut } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useProgress } from '../context/ProgressContext'
+import { AuthDialog } from './AuthDialog'
 
 function initials(name: string) {
   return name
@@ -12,22 +13,17 @@ function initials(name: string) {
     .join('')
 }
 
-export function AuthButton({ full = false }: { full?: boolean }) {
-  const { user, configured, signInWithGoogle, signOut } = useAuth()
+export function AuthButton({ full = false, watchRecovery = false }: { full?: boolean; watchRecovery?: boolean }) {
+  const { user, configured, passwordRecovery, signOut } = useAuth()
   const { syncState, syncError } = useProgress()
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [open, setOpen] = useState(false)
 
-  const handleSignIn = async () => {
-    setError(null)
-    setBusy(true)
-    const message = await signInWithGoogle()
-    setBusy(false)
-    if (message) setError(message)
-  }
+  useEffect(() => {
+    if (watchRecovery && passwordRecovery) setOpen(true)
+  }, [watchRecovery, passwordRecovery])
 
   const handleSignOut = async () => {
-    setError(null)
+    setOpen(false)
     await signOut()
   }
 
@@ -47,7 +43,9 @@ export function AuthButton({ full = false }: { full?: boolean }) {
 
   const syncIndicator = user ? (
     syncState === 'loading' ? (
-      <Loader2 className="h-3.5 w-3.5 animate-spin text-muted" aria-label="Syncing progress" />
+      <span className="text-[10px] text-muted" title={syncTitle}>
+        Syncing...
+      </span>
     ) : syncState === 'error' ? (
       <span
         className="h-2 w-2 rounded-full bg-red-500"
@@ -55,24 +53,6 @@ export function AuthButton({ full = false }: { full?: boolean }) {
         aria-label="Progress sync failed"
       />
     ) : null
-  ) : null
-
-  const errorToast = error ? (
-    <div
-      className="fixed bottom-4 right-4 z-[60] max-w-sm rounded-xl border border-line bg-surface p-3 text-xs text-ink shadow-lift"
-      role="alert"
-    >
-      <div className="flex items-start gap-3">
-        <p className="flex-1">{error}</p>
-        <button
-          type="button"
-          onClick={() => setError(null)}
-          className="rounded text-muted hover:text-ink focus-ring"
-        >
-          Dismiss
-        </button>
-      </div>
-    </div>
   ) : null
 
   if (!configured) {
@@ -142,7 +122,7 @@ export function AuthButton({ full = false }: { full?: boolean }) {
             {full && <span>Sign out</span>}
           </button>
         </div>
-        {errorToast}
+        <AuthDialog open={open} onClose={() => setOpen(false)} />
       </>
     )
   }
@@ -151,23 +131,18 @@ export function AuthButton({ full = false }: { full?: boolean }) {
     <>
       <button
         type="button"
-        onClick={handleSignIn}
-        disabled={busy}
+        onClick={() => setOpen(true)}
         className={
           full
-            ? 'flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm font-medium text-ink hover:bg-raised focus-ring disabled:opacity-60'
-            : 'flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 text-muted transition-colors hover:border-muted/50 hover:text-ink focus-ring disabled:opacity-60'
+            ? 'flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 py-2.5 text-sm font-medium text-ink hover:bg-raised focus-ring'
+            : 'flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 text-muted transition-colors hover:border-muted/50 hover:text-ink focus-ring'
         }
-        title="Sign in with Google"
+        title="Sign in"
       >
-        {busy ? (
-          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-        ) : (
-          <LogIn className="h-4 w-4" aria-hidden="true" />
-        )}
+        <LogIn className="h-4 w-4" aria-hidden="true" />
         <span className={full ? '' : 'hidden lg:inline'}>Sign in</span>
       </button>
-      {errorToast}
+      <AuthDialog open={open} onClose={() => setOpen(false)} />
     </>
   )
 }

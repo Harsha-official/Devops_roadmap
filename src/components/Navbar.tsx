@@ -107,7 +107,7 @@ export function Navbar() {
             </Link>
 
             <div className="hidden sm:block">
-              <AuthButton />
+              <AuthButton watchRecovery />
             </div>
 
             <button
